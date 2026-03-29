@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora de Impuestos</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">✅ CÓDIGO LIMPIO — VERSIÓN PROFESIONAL</div>
+      <h1>Calculadora<span>/</span>Impuestos</h1>
+      <p class="subtitle">Cálculos claros · Código mantenible · Buenas prácticas</p>
+    </header>
+
+    <div class="grid">
+
+      <!-- ENTRADA -->
+      <div class="card">
+        <div class="card-title">
+          Datos del producto
+        </div>
+
+        <form id="taxForm" novalidate>
+          <div class="field">
+            <label for="precio">Precio base ($)</label>
+            <input type="number" id="precio" placeholder="0.00" min="0" step="0.01" required />
+          </div>
+
+          <div class="field">
+            <label for="cantidad">Cantidad de unidades</label>
+            <input type="number" id="cantidad" placeholder="1" min="1" value="1" required />
+          </div>
+
+          <div class="field">
+            <label for="tipoImpuesto">Tipo de impuesto</label>
+            <select id="tipoImpuesto" required>
+              <option value="iva">IVA (19%)</option>
+              <option value="lujo">Lujo (8%)</option>
+              <option value="importacion">Importación (15%)</option>
+              <option value="ninguno">Sin impuesto</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="temporada">Temporada</label>
+            <select id="temporada" required>
+              <option value="normal">Precio normal</option>
+              <option value="navidad">Navidad (−10%)</option>
+              <option value="blackfriday">Black Friday (−20%)</option>
+              <option value="liquidacion">Liquidación (−30%)</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnCalcular">▶ Calcular</button>
+            <button type="button" class="btn-secondary" id="btnLimpiar">↺ Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RESULTADO -->
+      <div class="card">
+        <div class="card-title">Resultado del cálculo</div>
+        <div id="resultados" class="resultados">
+          Ingresa los datos y presiona Calcular...
+        </div>
+      </div>
+
+      <!-- REPORTE -->
+      <div class="card report-area">
+        <div class="card-title">
+          Reporte de operaciones
+          <div class="report-actions">
+            <button class="btn-success" id="btnExportar">↓ PDF</button>
+            <button class="btn-danger" id="btnBorrarReporte">✕ Borrar</button>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Tipo</th>
+              <th>Descuento</th>
+              <th>Impuesto</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="reporteBody">
+            <!-- Se llena dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="notif" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
